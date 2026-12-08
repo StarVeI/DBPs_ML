@@ -1,0 +1,41 @@
+family,property,response_quantity,association_scope,spearman_rho,coefficient_sources,coefficient_records,coefficient_molecules,positive_sources,negative_sources,condition_panels,head_records,head_sources
+COAG,molar mass,parent concentration decrease,pure COAG strict,0.027655215066574798,2,73,53,1,1,4,73,2
+COAG,Log P,parent concentration decrease,pure COAG strict,0.3047071837853089,2,73,53,2,0,4,73,2
+COAG,TPSA,parent concentration decrease,pure COAG strict,-0.1591167847150007,2,73,53,1,1,4,73,2
+COAG,Phenol OH,parent concentration decrease,pure COAG strict,-0.23258379613322985,2,73,53,1,1,4,73,2
+COAG,Primary Amine,parent concentration decrease,pure COAG strict,0.0244394483581859,2,73,53,2,0,4,73,2
+PAC,molar mass,parent concentration decrease,unchanged native endpoint,0.3012930068959321,6,535,124,6,0,60,535,6
+PAC,Log P,parent concentration decrease,unchanged native endpoint,0.3837463984832603,6,535,124,5,1,60,535,6
+PAC,TPSA,parent concentration decrease,unchanged native endpoint,-0.147094564767629,6,535,124,0,6,60,535,6
+PAC,Phenol OH,parent concentration decrease,unchanged native endpoint,0.0437855902565036,5,365,89,4,1,46,535,6
+PAC,Primary Amine,parent concentration decrease,unchanged native endpoint,0.1414107173690235,4,218,108,2,2,9,535,6
+GAC (BV10),molar mass,native bed service C0 partial rank,unchanged native endpoint,0.4570142515525352,10,178,39,6,4,22,395,17
+GAC (BV10),Log P,native bed service C0 partial rank,unchanged native endpoint,0.460512561236898,10,178,39,7,3,22,395,17
+GAC (BV10),TPSA,native bed service C0 partial rank,unchanged native endpoint,0.1061988488107183,9,163,31,5,4,20,395,17
+GAC (BV10),Phenol OH,native bed service C0 partial rank,unchanged native endpoint,,,,,,,,,
+GAC (BV10),Primary Amine,native bed service C0 partial rank,unchanged native endpoint,0.1381096031496632,4,70,17,3,1,8,395,17
+GAC (Stage),molar mass,parent concentration decrease,GAC heterogeneous stage including controlled,-0.1578507370336217,6,685,46,2,4,90,811,6
+GAC (Stage),Log P,parent concentration decrease,GAC heterogeneous stage including controlled,-0.0813852813852813,6,685,46,2,4,90,811,6
+GAC (Stage),TPSA,parent concentration decrease,GAC heterogeneous stage including controlled,0.1393939393939393,5,657,46,4,1,84,811,6
+GAC (Stage),Phenol OH,parent concentration decrease,GAC heterogeneous stage including controlled,0.241558034181956,2,98,28,1,1,6,811,6
+GAC (Stage),Primary Amine,parent concentration decrease,GAC heterogeneous stage including controlled,0.0527046276694729,5,617,46,3,2,75,811,6
+IX,molar mass,parent concentration decrease,unchanged native endpoint,0.4225938592173484,4,1019,72,3,1,101,1221,6
+IX,Log P,parent concentration decrease,unchanged native endpoint,0.3632070672909041,4,1019,72,3,1,101,1221,6
+IX,TPSA,parent concentration decrease,unchanged native endpoint,0.4419564186917091,3,915,68,3,0,75,1221,6
+IX,Phenol OH,parent concentration decrease,unchanged native endpoint,-0.1408557260552906,2,437,34,0,2,13,1221,6
+IX,Primary Amine,parent concentration decrease,unchanged native endpoint,0.0547799400452599,2,397,33,1,1,11,1221,6
+NF/RO,molar mass,parent concentration decrease,unchanged native endpoint,0.6568310820345188,32,1214,167,31,1,181,1855,49
+NF/RO,Log P,parent concentration decrease,unchanged native endpoint,0.3540921530673837,32,1214,167,23,9,181,1855,49
+NF/RO,TPSA,parent concentration decrease,unchanged native endpoint,0.2565771586741869,31,1180,164,19,12,174,1855,49
+NF/RO,Phenol OH,parent concentration decrease,unchanged native endpoint,-0.2400682639551313,18,515,109,6,12,78,1855,49
+NF/RO,Primary Amine,parent concentration decrease,unchanged native endpoint,-0.1477097891751992,15,723,88,5,10,106,1855,49
+O3/AOP,molar mass,parent concentration decrease,unchanged native endpoint,0.0330890322681549,5,1732,90,4,1,160,1828,5
+O3/AOP,Log P,parent concentration decrease,unchanged native endpoint,-0.0028449178694804,5,1732,90,2,3,160,1828,5
+O3/AOP,TPSA,parent concentration decrease,unchanged native endpoint,0.1299388659305257,5,1732,90,3,2,160,1828,5
+O3/AOP,Phenol OH,parent concentration decrease,unchanged native endpoint,0.2479002415629452,4,1071,84,4,0,83,1828,5
+O3/AOP,Primary Amine,parent concentration decrease,unchanged native endpoint,0.1413474326301965,5,1121,89,3,2,70,1828,5
+BIO/BAC,molar mass,parent concentration decrease,unchanged native endpoint,-0.0857142857142857,5,800,52,2,3,83,820,6
+BIO/BAC,Log P,parent concentration decrease,unchanged native endpoint,-0.3426573426573427,5,800,52,2,3,83,820,6
+BIO/BAC,TPSA,parent concentration decrease,unchanged native endpoint,0.3347640114196176,5,800,52,3,2,83,820,6
+BIO/BAC,Phenol OH,parent concentration decrease,unchanged native endpoint,0.6546536707079772,1,36,6,1,0,6,820,6
+BIO/BAC,Primary Amine,parent concentration decrease,unchanged native endpoint,0.0412393049421161,4,739,49,2,1,74,820,6

@@ -1,0 +1,18 @@
+# Validated with Python 3.11.7
+numpy==1.26.4
+pandas==3.0.2
+scipy==1.11.4
+scikit-learn==1.2.2
+xgboost==3.0.5
+rdkit-pypi==2022.9.5
+joblib==1.2.0
+pytest==7.4.0
+# Transitive dependencies from the validated installation
+Pillow==13.0.0
+colorama==0.4.6; platform_system == "Windows"
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+python-dateutil==4.0.0
+threadpoolctl==3.8.0
+tzdata==2026.6; platform_system == "Windows"

@@ -1,0 +1,37 @@
+row_type,archetype,family,priority,rationale,guardrail,source,step,window,endpoint
+portfolio,I,COAG,candidate,Remove aromatic and humic precursors first.,Follow polar residuals and verify coagulant response.,Table S150a,,,
+portfolio,I,PAC,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,I,GAC,candidate,Polish dissolved aromatic residuals after coagulation.,Check breakthrough and bed age.,Table S150a,,,
+portfolio,I,IX,candidate,Use exchange after coagulation for the residual anionic fraction.,Check competing anions and regeneration capacity.,Table S150a,,,
+portfolio,I,NF,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,I,O3AOP,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,I,BIO,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,II,COAG,candidate,Provide the upstream barrier before biofiltration.,Small hydrophilic nitrogenous material can pass coagulation.,Table S150a,,,
+portfolio,II,PAC,candidate,Evaluate targeted PAC against the measured residual.,Check the worst-performing member and PAC contact time.,Table S150a,,,
+portfolio,II,GAC,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,II,IX,candidate,Consider ion exchange for residual polar charged compounds.,Check resin selectivity and competing ions.,Table S150a,,,
+portfolio,II,NF,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,II,O3AOP,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,II,BIO,candidate,Use mature biofiltration or BAC for polar residuals.,Verify hydraulic contact and treatment of polar nitrogenous material.,Table S150a,,,
+portfolio,III,COAG,candidate,Pair coagulation with a verified bromide-selective barrier.,Monitor bromide and brominated DBPs as well as total organic carbon.,Table S150a,,,
+portfolio,III,PAC,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,III,GAC,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,III,IX,candidate,Evaluate exchange with demonstrated bromide selectivity.,Check sulfate and other competing anions.,Table S150a,,,
+portfolio,III,NF,candidate,Evaluate a membrane barrier where recovery conditions allow it.,"Check bromide passage, recovery and concentrate handling.",Table S150a,,,
+portfolio,III,O3AOP,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,III,BIO,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,IV,COAG,candidate,Use the dose-response inflection with targeted residual treatment.,Confirm that the event-specific residual responds to the sequence.,Table S150a,,,
+portfolio,IV,PAC,candidate,Test reserve PAC against the members driving a pulse.,Use worst-member residuals when selecting a dose.,Table S150a,,,
+portfolio,IV,GAC,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,IV,IX,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,IV,NF,needs_evidence,Require an identified site residual and a paired comparison to enable this option.,Screen the installed process and confirm the limiting member.,Table S150a,,,
+portfolio,IV,O3AOP,candidate,Evaluate oxidation in sequence with BAC for reactive pulse members.,Check transformation products and bromate. Retest reactive nitrogenous residuals.,Table S150a,,,
+portfolio,IV,BIO,candidate,Use BAC after oxidation when the transformation products support it.,Retest non-removable members and nitrogenous byproducts.,Table S150a,,,
+step,all,O3AOP,site_check,Compare the use and timing of upstream oxidation after characterizing the residual.,"Check bromate, nitrogenous byproducts and disinfectant service.","Tables S150a, S151, S141a",1,S3: post-ozone dose 20% below nominal in the full-scale trial.,Bromate and nitrogenous DBP formation; oxidant demand
+step,all,COAG,site_check,Locate the dose and pH inflection using the paired aromatic and polar residuals.,Retest residual aluminum and sludge production with any dose change.,"Tables S150a, S151, S141a",2,Compare routine dose to site-specific lower and higher test points. S3 used 10% less coagulant.,"Paired residuals, sludge and aluminum"
+step,all,BIO,site_check,Adjust biofilter contact time against member-level residuals and throughput.,Check headloss and bed maturity before extending contact time.,"Tables S147, S151, S141a",3,Literature EBCT 5/10/15 min; median removal increments +18.0 and +13.5 percentage points. S3 used 20% longer BAC contact.,"Member residuals, treated flow and headloss"
+step,all,PAC,site_check,Test the powder and contact time against the least-removed member.,Retest target members and sludge with any increment.,Tables S147 and S151,4a,Literature 1/5/20 mg/L; median increments +44 and +3 percentage points.,"Concentration-weighted mean, worst-member residual, sludge"
+step,all,GAC,site_check,Separate native service life from stage removal.,Use measured breakthrough to inform replacement or regeneration.,Tables S144 and S151,4b,Literature EBCT contrasts include 7 to 15 min and 7.5 to 15 min.,BV10 and time-specific concentration ratios
+step,all,IX,site_check,Screen resin capacity and selectivity in the actual water matrix.,"Check anion competition, regeneration and brine handling.",Tables S150a and S151,4c,A published suspended ion-exchange trial used 18 mL resin per L with 30 min contact.,"Charged compound, bromide and DOC residual"
+step,all,NF,site_check,Adjust pressure and recovery within the installed membrane envelope.,Monitor concentrate mass balance and energy.,Tables S149a and S151,4d,Start from measured operating conditions for the installed membrane.,"Member residuals, recovery, power and concentrate"
+step,all,DISINFECTION,site_check,Re-estimate disinfectant decay after precursor removal.,Maintain site-specific disinfection and distribution-residual targets.,Tables S150a and S151,5,"Recalculate CT using measured decay, pH, temperature and tracer contact time.","CT, network residual and matched DBP species"

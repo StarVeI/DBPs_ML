@@ -1,0 +1,21 @@
+endpoint_id,chemical_name,cas,formula,molar_mass_g_mol,lc50_mol_l,halogen_class,known_branch,unseen_branch
+BCAA,Bromochloroacetic acid,5589-96-8,C2H2BrClO2,173.393,0.000778,Cl/Br,Tweedie,Extra Trees
+BCAN,Bromochloroacetonitrile,83463-62-1,C2HBrClN,154.393,8.46e-06,Cl/Br,Tweedie,Extra Trees
+DBAA,Dibromoacetic acid,631-64-1,C2H2Br2O2,217.844,0.00059,Br,Tweedie,Extra Trees
+DBAN,Dibromoacetonitrile,3252-43-5,C2HBr2N,198.844,2.85e-06,Br,Tweedie,Extra Trees
+DBCM,Dibromochloromethane,124-48-1,CHBr2Cl,208.28,0.00536,Cl/Br,Tweedie,Extra Trees
+DCAA,Dichloroacetic acid,79-43-6,C2H2Cl2O2,128.942,0.0073,Cl,Tweedie,Extra Trees
+DCAN,Dichloroacetonitrile,3018-12-0,C2HCl2N,109.942,5.730000000000001e-05,Cl,Tweedie,Extra Trees
+DCAcAm,Dichloroacetamide,683-72-7,C2H3Cl2NO,127.957,0.00192,Cl,Tweedie,Extra Trees
+DCBM,Bromodichloromethane,75-27-4,CHBrCl2,163.829,0.0115,Cl/Br,Tweedie,Extra Trees
+MBAA,Bromoacetic acid,79-08-3,C2H3BrO2,138.948,9.6e-06,Br,Tweedie,Extra Trees
+MCAA,Chloroacetic acid,79-11-8,C2H3ClO2,94.497,0.00081,Cl,Tweedie,Extra Trees
+NDMA,N-nitrosodimethylamine,62-75-9,C2H6N2O,74.0818,,none,Tweedie,Extra Trees
+TBM,Tribromomethane,75-25-2,CHBr3,252.731,0.00396,Br,Tweedie,Extra Trees
+TCAA,Trichloroacetic acid,76-03-9,C2HCl3O2,163.387,0.0024,Cl,Tweedie,Extra Trees
+TCAL,Trichloroacetaldehyde,75-87-6,C2HCl3O,147.388,0.00116,Cl,Tweedie,Extra Trees
+TCAN,Trichloroacetonitrile,545-06-2,C2Cl3N,144.387,0.00016,Cl,Tweedie,Extra Trees
+TCAcAm,Trichloroacetamide,594-65-0,C2H2Cl3NO,162.402,0.0020499999999999,Cl,Tweedie,Extra Trees
+TCM,Trichloromethane,67-66-3,CHCl3,119.378,0.00962,Cl,Tweedie,Extra Trees
+TCNM,Trichloronitromethane,76-06-2,CCl3NO2,164.375,0.000536,Cl,Tweedie,Extra Trees
+TIM,Triiodomethane,75-47-8,CHI3,393.7321,6.6e-05,I,Tweedie,Extra Trees

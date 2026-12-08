@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore disinfection by-product formation, precursor prioritization, treatment decisions and anonymized full-scale results.">
+  <title>DBPs-ML | Precursor control explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css?v=r1-5">
+  <script src="./app.js?v=r1-5" defer></script>
+  <script src="./predictor.js?v=r1-5" type="module"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="paper-title" href="#top">Precursor chemistry reveals distinct priorities for disinfection by-product control</a>
+    <nav aria-label="Explorer sections"><a href="#predictor">Live Predictor</a><a href="#formation">Formation</a><a href="#mechanism">Mechanism</a><a href="#allocation">Prioritization</a><a href="#portfolio">Treatment</a><a href="#validation">Validation</a></nav>
+    <a class="repo" href="https://github.com/StarVeI/DBPs_ML">Code on GitHub ↗</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Precursor control<br>explorer</h1>
+        <p>Trace disinfection by-products from molecular formation and precursor allocation to treatment choices and measured outcomes.</p>
+      </div>
+      <dl class="summary">
+        <div><dt>Formation responses</dt><dd>9,356</dd></div>
+        <div><dt>Treatment records</dt><dd>7,929</dd></div>
+        <div><dt>Process families</dt><dd>7</dd></div>
+      </dl>
+    </section>
+    <p class="scope">Run the frozen condition models in your browser, or explore saved scenarios and anonymized validation summaries below.</p>
+    <p id="status" role="status" class="status">Loading local data…</p>
+    <section id="predictor" class="section" aria-labelledby="predictor-title">
+      <div class="section-header"><div><h2 id="predictor-title">Live Predictor</h2></div><p>Vary reaction conditions and compare predicted yields for known precursor–product pairs.</p></div>
+      <div class="two-cols predictor-grid">
+        <article class="panel predictor-inputs">
+          <h3>Precursor and reaction conditions</h3>
+          <form id="predictor-form" novalidate>
+            <fieldset class="predictor-examples">
+              <legend>Example precursors</legend>
+              <div id="predictor-presets">
+                <button type="button" data-preset="Phenol">Phenol</button>
+                <button type="button" data-preset="4-Bromophenol">4-Bromophenol</button>
+                <button type="button" data-preset="2-Bromophenol">2-Bromophenol</button>
+                <button type="button" data-preset="L-Aspartic acid">L-Aspartic acid</button>
+                <button type="button" data-preset="L-Tyrosine">L-Tyrosine</button>
+                <button type="button" data-preset="Resorcinol">Resorcinol</button>
+                <button type="button" data-preset="Carbamazepine">Carbamazepine</button>
+              </div>
+            </fieldset>
+            <div class="controls predictor-lookup">
+              <label>Search precursor catalogue<input id="predictor-search" type="search" placeholder="Name, class or SMILES" autocomplete="off"></label>
+              <label>Catalogue matches<select id="predictor-catalogue" aria-describedby="predictor-catalogue-note"><option>Loading catalogue…</option></select></label>
+              <label class="predictor-wide">Custom SMILES<input id="predictor-smiles" type="text" spellcheck="false" autocomplete="off" placeholder="Paste a SMILES string"></label>
+            </div>
+            <p class="hint" id="predictor-catalogue-note">Browser lookup uses the canonical SMILES listed in the catalogue. The local CLI standardizes new inputs.</p>
+            <div class="controls predictor-conditions">
+              <label>Disinfectant<select id="predictor-disinfectant"><option value="chlorine">Chlorine</option><option value="chloramine">Chloramine</option><option value="chlorine-dioxide">Chlorine dioxide</option></select></label>
+              <label>Precursor (mg/L)<input id="predictor-concentration" data-condition="precursor_mg_l" type="number" min="0" step="any" value="5" required></label>
+              <label>Available Cl₂ (mg/L)<input id="predictor-dose" data-condition="available_disinfectant" type="number" min="0" step="any" value="3"></label>
+              <label>Temperature (°C)<input id="predictor-temperature" data-condition="temperature_c" type="number" step="any" value="20"></label>
+              <div class="predictor-range-group"><label>pH<input id="predictor-ph" data-condition="ph" type="number" min="0" max="14" step="any" value="7" required></label><input type="range" aria-label="Adjust pH" id="predictor-ph-slider" min="0" max="14" step="0.1" value="7"></div>
+              <div class="predictor-range-group"><label>Time (h)<input id="predictor-time" data-condition="time_h" type="number" min="0" step="any" value="24" required></label><input type="range" aria-label="Adjust reaction time" id="predictor-time-slider" min="0" max="168" step="0.5" value="24"></div>
+              <label>Br⁻ (mg/L)<input id="predictor-bromide" data-condition="bromide_mg_l" type="number" min="0" step="any" value="0"></label>
+              <label>DOC (mg C/L)<input id="predictor-doc" data-condition="doc_mg_c_l" type="number" min="0" step="any" placeholder="Optional"></label>
+              <label>NH₃-N (mg N/L)<input id="predictor-ammonium" data-condition="ammonium" type="number" min="0" step="any" placeholder="Optional"></label>
+            </div>
+            <p class="hint">Blank optional fields use the frozen models’ missing-value rules.</p>
+          </form>
+          <div class="predictor-cli">
+            <h4>Local Python command</h4>
+            <p class="hint" id="predictor-cli-note">Use the Extra Trees transfer route locally for endpoints without a known precursor.</p>
+            <code id="predictor-command"></code>
+            <div class="predictor-copy"><button type="button" id="predictor-copy" disabled>Copy command</button><span id="predictor-copy-status" role="status"></span></div>
+          </div>
+        </article>
+        <article class="panel predictor-output">
+          <h3>Predicted formation</h3>
+          <p id="predictor-state" class="hint" role="status">Waiting for the frozen models…</p>
+          <div class="controls one-control">
+            <label>Bar units<select id="predictor-metric"><option value="concentration">Concentration (µg L⁻¹)</option><option value="yield">Molar yield (mol mol⁻¹)</option><option value="toxicity">CHO cytotoxicity contribution (C / LC₅₀)</option></select></label>
+          </div>
+          <dl class="predictor-totals" id="predictor-totals" aria-live="polite">
+            <div><dt>B subtotal (µmol L⁻¹)</dt><dd id="predictor-b">—</dd></div>
+            <div><dt>T subtotal (C / LC₅₀)</dt><dd id="predictor-t">—</dd></div>
+            <div><dt>Endpoint coverage</dt><dd id="predictor-coverage">—</dd></div>
+          </dl>
+          <p id="predictor-dominance" class="hint"></p>
+          <div id="predictor-bars" class="predictor-bars" aria-label="Predicted values by DBP endpoint"></div>
+          <p id="predictor-endpoint-detail" class="hint" aria-live="polite"></p>
+          <details id="predictor-domain" hidden><summary>Marginal feature ranges and missing inputs</summary><div id="predictor-domain-list"></div></details>
+          <p class="hint">The B subtotal follows the B₁₉ endpoint set (excludes TIM). The T subtotal follows the T₁₈ endpoint set (excludes TIM and NDMA). Both sum only the available browser predictions.</p>
+        </article>
+      </div>
+    </section>
+    <section id="formation" class="section" aria-labelledby="formation-title">
+      <div class="section-header"><div><p class="section-kind">Results 1</p><h2 id="formation-title">Molecular formation &amp; attribution</h2></div><p>Compare model performance on held-out conditions and unseen precursors across 20 disinfection by-products.</p></div>
+      <div class="two-cols evidence-grid">
+        <article class="panel evidence-chart-card">
+          <h3>Predictive performance across 20 DBPs</h3>
+          <div class="legend"><span><i class="b-key"></i>Condition-held (TW)</span><span><i class="et-key"></i>Precursor-held (ET)</span></div>
+          <canvas id="formation-chart" class="results-canvas" role="img" aria-label="Median R squared for each DBP under two validation splits"></canvas>
+          <p class="hint">Select a row for details. Below-zero values indicate weaker performance than the evaluation baseline. Source: Table S6.</p>
+        </article>
+        <article class="panel">
+          <h3>Endpoint detail</h3>
+          <div class="controls one-control"><label>DBP endpoint<select id="endpoint"></select></label></div>
+          <div class="table-wrap"><table id="formation-metrics"><thead><tr><th>Validation split</th><th>Route</th><th>Median R²</th></tr></thead><tbody></tbody></table></div>
+          <p class="hint">TW: Tweedie for known precursors. ET: Extra Trees for unseen precursors.</p>
+          <h4>Condition-route SHAP share</h4>
+          <div id="shap-track" class="share-track" aria-hidden="true"><span></span></div>
+          <div id="shap-values" class="legend" aria-live="polite"></div>
+          <p id="shap-mean" class="hint"></p>
+          <h4>Top 5 tabulated molecular features</h4>
+          <div id="formation-features" class="feature-list"></div>
+          <p class="hint">Shares are percentages of the endpoint's total mean absolute SHAP on the condition-route log-yield scale. Sources: Tables S9 and S17.</p>
+          <div class="mechanism-block">
+            <h4>70-descriptor structural ablation</h4>
+            <p id="structural-ablation" class="hint"></p>
+            <h4>T₅ potency-weight sensitivity</h4>
+            <p id="potency-permutation" class="hint"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="mechanism" class="section" aria-labelledby="mechanism-title">
+      <div class="section-header"><div><p class="section-kind">Results 2</p><h2 id="mechanism-title">Structural, electronic &amp; bromination mechanisms</h2></div><p>Compare product-specific model attributions, then examine the halophenol experiments.</p></div>
+      <div class="two-cols evidence-grid chemistry-grid">
+        <article class="panel evidence-chart-card">
+          <h3>Product-class SHAP chemistry explorer</h3>
+          <div class="controls one-control"><label>Chemical theme<select id="chemistry-theme"><option value="saturation">C-DBPs · Saturation (TCM)</option><option value="nitrogen">N-DBPs · Nitrogen state (TCAN &amp; TCNM)</option><option value="oxygen">O-DBPs · Polarity &amp; ionization (TCAL &amp; DCAA)</option><option value="stability">Stability · Formation vs hydrolysis (DCAN vs TCAN)</option><option value="bromine">Br-THMs · Aryl-Br vs inorganic Br⁻</option></select></label></div>
+          <h4 id="chemistry-chart-title"></h4>
+          <div id="chemistry-legend" class="legend"></div>
+          <canvas id="chemistry-chart" class="results-canvas" role="img" aria-labelledby="chemistry-chart-title" aria-describedby="chemistry-summary"></canvas>
+          <div id="chemistry-bars" class="feature-list" hidden></div>
+          <p id="chemistry-summary" class="hint"></p>
+        </article>
+        <article class="panel chemistry-explanation" aria-live="polite">
+          <h3 id="chemistry-reading-title"></h3>
+          <p id="chemistry-reading"></p>
+          <dl id="chemistry-values" class="chemistry-values"></dl>
+          <p id="chemistry-detail" class="hint"></p>
+          <p id="chemistry-source" class="hint"></p>
+        </article>
+      </div>
+      <div class="two-cols evidence-grid">
+        <article class="panel evidence-chart-card">
+          <h3>Halophenol chlorination</h3>
+          <div class="controls one-control"><label>Experiment view<select id="mechanism-view"><option value="conditions">7 conditions (B₃ &amp; T₃)</option><option value="ratios">4 paired ratios (Fig. 3g)</option></select></label></div>
+          <div class="legend"><span><i class="b-key"></i>B₃ molar burden</span><span><i class="t-key"></i>T₃ cytotoxicity index</span></div>
+          <canvas id="mechanism-chart" class="results-canvas" role="img" aria-label="Mean B3 and T3 with sample standard-deviation error bars"></canvas>
+          <p id="bromide-contrast" class="hint"></p>
+          <details id="mechanism-values">
+            <summary>Numerical values</summary>
+            <div class="table-wrap"><table id="mechanism-table"><thead><tr><th id="mechanism-label">Condition</th><th id="mechanism-b">B₃</th><th id="mechanism-t">T₃</th></tr></thead><tbody></tbody></table></div>
+          </details>
+          <p class="hint">Mean ± sample s.d., two independent preparations. The seven-condition view uses separate B₃ and T₃ axes. Sources: Fig. 3f–g and Tables S1, S21–S22.</p>
+        </article>
+        <article class="panel">
+          <h3>Bond lability, kinetics and mass balance</h3>
+          <div class="mechanism-block">
+            <h4>Aqueous DFT of four phenols</h4>
+            <div class="table-wrap"><table id="dft-table"><thead><tr><th>Precursor</th><th>Electron removal (eV)</th><th>C–X ΔH (kJ mol⁻¹)</th><th>Br-site f⁻</th></tr></thead><tbody></tbody></table></div>
+            <p id="bond-enthalpy" class="hint"></p>
+          </div>
+          <div class="mechanism-block">
+            <h4>Parent remaining at 1 min</h4>
+            <div id="parent-kinetics" class="kinetics-pair"></div>
+            <p class="hint">HPLC, mean ± sample s.d., two preparations per condition. Source: Table S23.</p>
+          </div>
+          <div class="mechanism-block">
+            <h4>24 h oxidant and bromide accounting</h4>
+            <p id="mass-balance" class="hint"></p>
+            <p class="hint">DPD measures residual oxidant in unquenched vials. IC measures recoverable inorganic bromide after quenching. Sources: Texts S7–S8 and Tables S24–S25.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="allocation" class="section" aria-labelledby="allocation-title">
+      <div class="section-header"><div><p class="section-kind">Results 3</p><h2 id="allocation-title">Prioritize intact molecules</h2></div><p>Compare a 20% carbon removal budget in the eight-member mixture against uniform removal at matched carbon.</p></div>
+      <article class="panel">
+        <div class="controls allocation-controls">
+          <label>Strategies<select id="allocation-view"><option value="all">All five strategies</option><option value="regulatory">Regulatory objectives</option><option value="protected">Protected allocation</option></select></label>
+          <label>Outcome<select id="allocation-metric"><option value="both">Burden and cytotoxicity</option><option value="b">Molar burden</option><option value="t">Cytotoxicity</option></select></label>
+        </div>
+        <div class="legend"><span><i class="b-key"></i>B₁₉ molar burden</span><span><i class="t-key"></i>T₁₈ cytotoxicity index</span></div>
+        <p class="hint">Percent change versus uniform removal. Left of zero shows a reduction. Right of zero shows an increase.</p>
+        <div id="allocation-bars" class="allocation-bars" aria-live="polite"></div>
+        <p class="hint">Regulatory objectives raised T₁₈ by 0.38–3.91%. Balance* applies individual product protection. Sources: Fig. 4a and Table S148.</p>
+      </article>
+    </section>
+    <section id="portfolio" class="section" aria-labelledby="portfolio-title">
+      <div class="section-header"><div><p class="section-kind">Results 4 · Level 1</p><h2 id="portfolio-title">Select a barrier portfolio</h2></div><p>Start with source-water character, then limit the comparison to available treatment units.</p></div>
+      <div class="controls">
+        <label>Source-water archetype<select id="archetype"></select></label>
+        <label>Saved synthetic mixture<select id="scenario"></select></label>
+        <label>Saved model branch<select id="variant"><option value="PRIOR">Compact properties</option><option value="M67">Full graph</option><option value="OP">Operation only</option></select></label>
+        <label>Residual metric<select id="metric"><option value="mean">Concentration-weighted mean</option><option value="worst">Worst member</option></select></label>
+        <label>Residual target (%)<input id="target" type="number" min="0" max="100" step="1" value="50"></label>
+      </div>
+      <fieldset class="facility"><legend>Available facilities</legend><div id="facilities"></div></fieldset>
+      <div class="two-cols">
+        <article class="panel"><h3>Portfolio evidence</h3><div id="barriers" class="barrier-list"></div></article>
+        <article class="panel"><h3>Saved response comparison</h3><p class="hint">The selected synthetic mixture supplies the saved responses. Changing an archetype filters evidence, without recalculating those responses.</p><div class="table-wrap"><table id="candidates"><thead><tr><th>Action</th><th>Residual</th><th>Target</th></tr></thead><tbody></tbody></table></div></article>
+      </div>
+    </section>
+    <section id="tuning" class="section" aria-labelledby="tuning-title">
+      <div class="section-header"><div><p class="section-kind">Level 2</p><h2 id="tuning-title">Tune an existing train</h2></div><p>Inspect evidence for each operating window and relate contact time to precursor removal.</p></div>
+      <div class="controls tuning-controls">
+        <label>Operating step<select id="step"></select></label>
+        <label>Evidence plot<select id="view"><option value="contact">Fig. 5d · BAC contact time</option><option value="protection">Carbon requirement · protection curves</option></select></label>
+        <label>Plot subset<select id="series"></select></label>
+      </div>
+      <div class="two-cols tuning-grid">
+        <article class="panel"><h3>Operating window</h3><div id="step-detail" class="rule-list"></div></article>
+        <article class="panel chart-panel"><h3 id="chart-title">Evidence plot</h3><canvas id="evidence-chart" width="660" height="310" aria-label="Saved evidence plot" role="img"></canvas><p id="evidence-summary" class="hint" aria-live="polite"></p></article>
+      </div>
+    </section>
+    <section id="validation" class="section" aria-labelledby="validation-title">
+      <div class="section-header"><div><p class="section-kind">Full-scale validation</p><h2 id="validation-title">Compare measured regimes</h2></div><p>120,000 m³ d⁻¹ anonymized case, 13 model-overlapping endpoints and two paired runs per regime.</p></div>
+      <div class="controls validation-controls">
+        <label>Below-detection treatment<select id="lod"><option value="zero">LOD = 0 · primary analysis</option><option value="half">LOD/2 · sensitivity analysis</option></select></label>
+        <label>Comparison view<select id="validation-view"><option value="aggregate">Relative burden and toxicity</option><option value="species">Individual DBP concentrations</option></select></label>
+      </div>
+      <article class="panel full-chart" id="validation-aggregate">
+        <div class="legend"><span><i class="b-key"></i>B₁₃ molar burden</span><span><i class="t-key"></i>T₁₃ cytotoxicity index</span></div>
+        <canvas id="field-chart" width="880" height="325" aria-label="Measured relative burden and toxicity by regime" role="img"></canvas>
+        <p class="hint">Bars show mean relative to S1 and lines show the observed range across the two runs.</p>
+        <div class="table-wrap"><table id="regimes"><thead><tr><th>Regime</th><th>B₁₃ (% of S1)</th><th>T₁₃ (% of S1)</th><th>Runs</th></tr></thead><tbody></tbody></table></div>
+      </article>
+      <article class="panel" id="validation-species" hidden>
+        <h3>Mean concentration by DBP species</h3>
+        <p class="hint" id="validation-species-status" role="status">Loading scenario means…</p>
+        <div class="legend validation-species-legend" aria-label="Treatment regimes">
+          <span><i class="regime-s1"></i>S1</span><span><i class="regime-s2"></i>S2</span><span><i class="regime-s3"></i>S3</span><span><i class="regime-s4"></i>S4</span>
+        </div>
+        <div class="table-wrap"><table id="validation-species-table" aria-describedby="validation-species-caption">
+          <thead><tr><th scope="col">DBP</th><th scope="col">S1</th><th scope="col">S2</th><th scope="col">S3</th><th scope="col">S4</th></tr></thead><tbody></tbody>
+        </table></div>
+        <p class="hint" id="validation-species-caption">Mean concentrations in µg L⁻¹, two paired runs per regime. Bars share a scale within each species. Source: Table S141a.</p>
+      </article>
+    </section>
+  </main>
+  <footer>DBPs-ML R1 <span>·</span> Frozen application models and saved evidence tables</footer>
+</body>
+</html>
